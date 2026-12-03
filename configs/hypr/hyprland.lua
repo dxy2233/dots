@@ -36,14 +36,18 @@ local menu = "wofi --show drun"
 -------------------
 
 hl.on("hyprland.start", function()
-	hl.exec_cmd("hyprpaper")
-	hl.exec_cmd("mako")
-	hl.exec_cmd("swayosd-server")
+	-- Noctalia now manages the wallpaper from configs/noctalia/wallpaper.toml.
+	-- hl.exec_cmd("hyprpaper")
+	-- hl.exec_cmd("mako")
+	-- hl.exec_cmd("waybar")
+	-- Noctalia handles volume OSD and controls.
+	-- hl.exec_cmd("swayosd-server")
 	hl.exec_cmd("fcitx5 --replace -d")
-	hl.exec_cmd("wl-paste --watch cliphist store")
+	-- Noctalia keeps clipboard history.
+	-- hl.exec_cmd("wl-paste --watch cliphist store")
 	hl.exec_cmd("udiskie &")
 	hl.exec_cmd("hypridle")
-	hl.exec_cmd("waybar")
+	hl.exec_cmd("noctalia")
 end)
 
 -------------------------------
@@ -171,7 +175,9 @@ hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + O", hl.dsp.exec_cmd("hyprpicker -a"))
 
 -- Menu launcher
-hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("pkill wofi || " .. menu))
+-- Noctalia launcher replaces the old Wofi launcher.
+-- hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("pkill wofi || " .. menu))
+hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"))
 
 -- Focus movement with arrow keys
 hl.bind(mainMod .. " + left", hl.dsp.focus({ direction = "left" }))
@@ -198,24 +204,39 @@ hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:mag
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
--- Audio controls
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("swayosd-client --output-volume=2"), { repeating = true })
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("swayosd-client --output-volume=-2"), { repeating = true })
-hl.bind("XF86AudioMute", hl.dsp.exec_cmd("swayosd-client --output-volume mute-toggle"))
-hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("swayosd-client --input-volume mute-toggle"))
+-- Noctalia audio controls
+-- Previous SwayOSD bindings retained for reference:
+-- hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("swayosd-client --output-volume=2"), { repeating = true })
+-- hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("swayosd-client --output-volume=-2"), { repeating = true })
+-- hl.bind("XF86AudioMute", hl.dsp.exec_cmd("swayosd-client --output-volume mute-toggle"))
+-- hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("swayosd-client --input-volume mute-toggle"))
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("noctalia msg volume-up 2"), { repeating = true })
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("noctalia msg volume-down 2"), { repeating = true })
+hl.bind("XF86AudioMute", hl.dsp.exec_cmd("noctalia msg volume-mute"))
+hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("noctalia msg mic-mute"))
 
--- Media controls
-hl.bind(mainMod .. " + F7", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
-hl.bind(mainMod .. " + F8", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-hl.bind(mainMod .. " + F9", hl.dsp.exec_cmd("playerctl next"), { locked = true })
-hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
-hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
+-- Noctalia media controls
+-- Previous playerctl bindings retained for reference:
+-- hl.bind(mainMod .. " + F7", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
+-- hl.bind(mainMod .. " + F8", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
+-- hl.bind(mainMod .. " + F9", hl.dsp.exec_cmd("playerctl next"), { locked = true })
+-- hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
+-- hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
+-- hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
+-- hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
+hl.bind(mainMod .. " + F7", hl.dsp.exec_cmd("noctalia msg media previous"), { locked = true })
+hl.bind(mainMod .. " + F8", hl.dsp.exec_cmd("noctalia msg media toggle"), { locked = true })
+hl.bind(mainMod .. " + F9", hl.dsp.exec_cmd("noctalia msg media next"), { locked = true })
+hl.bind("XF86AudioNext", hl.dsp.exec_cmd("noctalia msg media next"), { locked = true })
+hl.bind("XF86AudioPause", hl.dsp.exec_cmd("noctalia msg media toggle"), { locked = true })
+hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("noctalia msg media toggle"), { locked = true })
+hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("noctalia msg media previous"), { locked = true })
 
 -- System controls
-hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("bash ~/.config/hypr/screenshot"))
-hl.bind("SUPER + V", hl.dsp.exec_cmd("cliphist list | wofi --dmenu | cliphist decode | wl-copy"))
+-- hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("bash ~/.config/hypr/screenshot"))
+-- hl.bind("SUPER + V", hl.dsp.exec_cmd("cliphist list | wofi --dmenu | cliphist decode | wl-copy"))
+hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("noctalia msg screenshot-region --annotate"))
+hl.bind("SUPER + V", hl.dsp.exec_cmd("noctalia msg panel-toggle clipboard"))
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("hyprlock"))
 
 -- Resize mode (submap not yet supported in Lua API, use submaps if needed)

@@ -1,0 +1,7 @@
+# Keep the wallpaper configured in the existing Hyprland setup.
+[wallpaper]
+enabled = true
+fill_mode = "crop"
+
+[wallpaper.default]
+path = "~/.config/hypr/qq.png"

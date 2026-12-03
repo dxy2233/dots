@@ -1,0 +1,43 @@
+# Noctalia's documented default bar layout.
+[bar]
+order = ["default"]
+
+[bar.default]
+position = "top"
+start = ["launcher", "wallpaper", "workspaces"]
+center = ["clock"]
+end = ["tray", "notifications", "clipboard", "network", "bluetooth", "volume", "brightness", "battery", "ram", "cpu", "control-center", "session"]
+
+# Keep the bar on the primary HDMI display only.
+[bar.default.monitor."HDMI-A-1"]
+enabled = true
+
+[bar.default.monitor."DVI-D-1"]
+enabled = false
+
+# Use only the icon; the connection name stays available in its tooltip.
+[widget.network]
+show_label = false
+
+# Format the clock shown in the bar.
+[widget.clock]
+format = "{:%H:%M %Y-%m-%d}"
+
+[widget.ram]
+type = "sysmon"
+stat = "ram_pct"
+visualization = "none"
+show_glyph = true
+show_value = true
+
+[widget.cpu]
+type = "sysmon"
+stat = "cpu_usage"
+visualization = "none"
+show_glyph = true
+show_value = true
+
+# Show the full date alongside the time in the bar clock.
+[shell]
+time_format = "%Y-%m-%d %H:%M"
+clipboard_history_max_entries = 500

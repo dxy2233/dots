@@ -3,6 +3,7 @@
 DOTFILES_DIR=$(pwd)
 
 [ ! -L ~/.config/hypr ] && ln -sf $DOTFILES_DIR/configs/hypr ~/.config/hypr
+[ ! -L ~/.config/noctalia ] && ln -sf $DOTFILES_DIR/configs/noctalia ~/.config/noctalia
 [ ! -L ~/.config/waybar ] && ln -sf $DOTFILES_DIR/configs/waybar ~/.config/waybar
 [ ! -L ~/.config/eww ] && ln -sf $DOTFILES_DIR/configs/eww ~/.config/eww
 
